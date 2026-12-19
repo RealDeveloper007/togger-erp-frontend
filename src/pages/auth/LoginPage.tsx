@@ -37,7 +37,8 @@ export function LoginPage() {
       await login(data.email, data.password)
       navigate('/dashboard', { replace: true })
     } catch (err: any) {
-      setError(err.message || 'Invalid credentials. Please try again.')
+      const message = err?.response?.data?.message
+      setError((Array.isArray(message) ? message[0] : message) || err?.message || 'Invalid credentials. Please try again.')
     }
   }
 
