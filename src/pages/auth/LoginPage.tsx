@@ -2,11 +2,8 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { Flame, Eye, EyeOff, Loader2, Thermometer, Wind, Zap } from 'lucide-react'
-import { useQuery } from '@tanstack/react-query'
 import { useAuthStore } from '@/stores/auth.store'
 import { cn } from '@/lib/utils'
-import api from '@/lib/api'
-import { resolveAssetUrl } from '@/lib/assets'
 
 interface LoginForm {
   email: string
@@ -19,15 +16,6 @@ export function LoginPage() {
   const isLoading = useAuthStore((s) => s.isLoading)
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
-  const companyQuery = useQuery({
-    queryKey: ['company-settings'],
-    queryFn: async () => {
-      const result: any = await api.get('/settings/company')
-      return result?.data ?? result
-    },
-    retry: 1,
-  })
-  const company = companyQuery.data as any
 
   const { register, handleSubmit, formState: { errors } } = useForm<LoginForm>()
 
@@ -54,10 +42,10 @@ export function LoginPage() {
         {/* Logo */}
         <div className="relative flex items-center gap-3 animate-fade-in">
           <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-white p-1.5 shadow-xl transition-transform duration-300 hover:scale-105">
-            {company?.logoUrl ? <img src={resolveAssetUrl(company.logoUrl)} alt={`${company.name || 'Company'} logo`} className="h-full w-full object-contain" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/toggar-mark.svg' }} /> : <img src="/toggar-mark.svg" alt="Toggar company logo" className="h-full w-full object-contain" />}
+            <img src="/toggar-mark.svg" alt="Toggar company logo" className="h-full w-full object-contain" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-white">{company?.name || 'Toggar Heat & Aircon'}</h1>
+            <h1 className="text-xl font-bold text-white">Toggar Heat & Aircon</h1>
             <p className="text-sm text-white/50">Business Management System</p>
           </div>
         </div>
@@ -104,10 +92,10 @@ export function LoginPage() {
           {/* Mobile logo */}
           <div className="mb-8 flex items-center gap-2 lg:hidden animate-fade-in">
             <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-white p-1.5 shadow-lg">
-              {company?.logoUrl ? <img src={resolveAssetUrl(company.logoUrl)} alt={`${company.name || 'Company'} logo`} className="h-full w-full object-contain" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/toggar-mark.svg' }} /> : <img src="/toggar-mark.svg" alt="Toggar company logo" className="h-full w-full object-contain" />}
+              <img src="/toggar-mark.svg" alt="Toggar company logo" className="h-full w-full object-contain" />
             </div>
             <div>
-              <p className="font-bold text-white text-sm">{company?.name || 'Toggar Heat & Aircon'}</p>
+              <p className="font-bold text-white text-sm">Toggar Heat & Aircon</p>
               <p className="text-xs text-white/50">ERP System</p>
             </div>
           </div>
