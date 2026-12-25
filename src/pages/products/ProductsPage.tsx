@@ -24,6 +24,10 @@ export function ProductsPage() {
   const deleteMutation = useMutation({
     mutationFn: (id: string) => api.delete(`/products/${id}`),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['products'] }),
+    onError: (err: any) => {
+      const msg = err?.response?.data?.message || err?.message || 'Could not delete material.'
+      window.alert(Array.isArray(msg) ? msg.join(', ') : String(msg))
+    },
   })
 
   return (

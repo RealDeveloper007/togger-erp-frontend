@@ -97,6 +97,10 @@ export function MaterialsPage() {
       queryClient.invalidateQueries({ queryKey: ['materials'] })
       queryClient.invalidateQueries({ queryKey: ['material-balances'] })
     },
+    onError: (err: any) => {
+      const msg = err?.response?.data?.message || err?.message || 'Could not delete material.'
+      window.alert(Array.isArray(msg) ? msg.join(', ') : String(msg))
+    },
   })
   const toggleStatus = useMutation({
     mutationFn: (product: any) => api.patch(`/products/${product.id}`, { isActive: product.isActive === false }),
